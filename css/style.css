@@ -1,0 +1,665 @@
+
+/* =========================
+   1. 기본 설정
+========================= */
+
+:root {
+  --primary: #668b70;
+  --primary-dark: #466b50;
+  --secondary: #e7efe5;
+  --background: #faf9f4;
+  --surface: #ffffff;
+  --text: #303b32;
+  --text-light: #758076;
+  --border: #e5e9e1;
+  --shadow: 0 8px 25px rgba(45, 65, 48, 0.08);
+}
+
+[data-theme="dark"] {
+  --primary: #91b99a;
+  --primary-dark: #b2d1b7;
+  --secondary: #34483a;
+  --background: #19251d;
+  --surface: #253329;
+  --text: #edf3ed;
+  --text-light: #b2c0b3;
+  --border: #405044;
+  --shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+}
+
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: var(--background);
+  color: var(--text);
+  line-height: 1.7;
+  transition: background 0.3s, color 0.3s;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+ul {
+  list-style: none;
+}
+
+section {
+  padding: 90px 7%;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-heading h2 {
+  font-size: 2rem;
+  margin: 10px 0;
+}
+
+.section-heading > p:last-child {
+  color: var(--text-light);
+}
+
+.eyebrow {
+  color: var(--primary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+/* =========================
+   2. 헤더와 네비게이션
+========================= */
+
+.header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  transition: box-shadow 0.3s;
+}
+
+.header.scrolled {
+  box-shadow: var(--shadow);
+}
+
+.navbar {
+  max-width: 1200px;
+  margin: auto;
+  padding: 16px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--primary-dark);
+}
+
+.logo span {
+  color: #d59b62;
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.nav-menu a {
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.nav-menu a:hover {
+  color: var(--primary);
+}
+
+.theme-toggle,
+.hamburger {
+  border: none;
+  background: transparent;
+  font-size: 1.3rem;
+  color: var(--text);
+}
+
+.hamburger {
+  display: none;
+}
+
+/* =========================
+   3. 버튼
+========================= */
+
+.btn {
+  display: inline-block;
+  padding: 12px 26px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  font-weight: 700;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+}
+
+/* =========================
+   4. 메인 Hero
+========================= */
+
+.hero {
+  min-height: 720px;
+  padding-top: 150px;
+  display: flex;
+  align-items: center;
+  background:
+    radial-gradient(circle at 85% 30%, #e5eddf 0, transparent 30%),
+    linear-gradient(135deg, var(--background), var(--secondary));
+}
+
+.hero-content {
+  max-width: 1200px;
+  width: 100%;
+  margin: auto;
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  line-height: 1.3;
+  margin: 20px 0;
+}
+
+.hero h1 span {
+  color: var(--primary);
+}
+
+.hero-content > p:not(.eyebrow) {
+  color: var(--text-light);
+  margin-bottom: 30px;
+}
+
+/* =========================
+   5. 소개 영역
+========================= */
+
+.about-content {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.info-card {
+  background: var(--surface);
+  padding: 35px 25px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s;
+}
+
+.info-card:hover {
+  transform: translateY(-8px);
+}
+
+.card-icon {
+  display: block;
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+}
+
+.info-card h3 {
+  margin-bottom: 12px;
+}
+
+.info-card p {
+  color: var(--text-light);
+  font-size: 0.9rem;
+}
+
+/* =========================
+   6. 영양 정보 카드
+========================= */
+
+.nutrition {
+  background: var(--secondary);
+}
+
+.nutrition-grid {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+}
+
+.nutrition-card {
+  background: var(--surface);
+  padding: 30px 25px;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s;
+}
+
+.nutrition-card:hover {
+  transform: translateY(-6px);
+}
+
+.nutrition-card h3 {
+  margin-bottom: 12px;
+  color: var(--primary-dark);
+}
+
+.nutrition-card p {
+  color: var(--text-light);
+  font-size: 0.9rem;
+  min-height: 75px;
+}
+
+.nutrition-card span {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 6px 12px;
+  background: var(--secondary);
+  color: var(--primary-dark);
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* =========================
+   7. 칼로리 계산기
+========================= */
+
+.calculator-box {
+  max-width: 650px;
+  margin: auto;
+  padding: 40px;
+  background: var(--surface);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+}
+
+.form-group {
+  margin-bottom: 22px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--background);
+  color: var(--text);
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--primary);
+}
+
+.calculator-box .btn,
+.contact-form .btn {
+  width: 100%;
+}
+
+.result {
+  margin-top: 25px;
+  padding: 20px;
+  background: var(--secondary);
+  border-radius: 12px;
+  text-align: center;
+  color: var(--text);
+}
+
+/* =========================
+   8. 영양 퀴즈
+========================= */
+
+.quiz {
+  background: var(--secondary);
+}
+
+.quiz-box {
+  max-width: 650px;
+  margin: auto;
+  padding: 40px;
+  background: var(--surface);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+#quiz-progress {
+  color: var(--primary);
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.quiz-box h3 {
+  margin-bottom: 25px;
+}
+
+.quiz-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.quiz-option {
+  padding: 15px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--background);
+  color: var(--text);
+  transition: 0.2s;
+}
+
+.quiz-option:hover {
+  background: var(--secondary);
+  border-color: var(--primary);
+}
+
+.quiz-option:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+#quiz-feedback {
+  margin: 20px 0;
+  font-weight: 700;
+}
+
+#next-question {
+  margin-top: 10px;
+}
+
+/* =========================
+   9. 문의 영역
+========================= */
+
+.contact-form {
+  max-width: 650px;
+  margin: auto;
+  padding: 40px;
+  background: var(--surface);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+}
+
+.error {
+  display: block;
+  color: #d65b5b;
+  margin-top: 5px;
+}
+
+#form-result {
+  margin-top: 15px;
+  text-align: center;
+}
+
+/* =========================
+   10. 푸터
+========================= */
+
+.footer {
+  padding: 40px 7%;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.footer p {
+  margin: 8px 0;
+  color: var(--text-light);
+}
+
+/* =========================
+   11. 맨 위로 이동 버튼
+========================= */
+
+#scroll-top {
+  display: none;
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  width: 45px;
+  height: 45px;
+  border: none;
+  border-radius: 50%;
+  background: var(--primary);
+  color: white;
+  font-size: 1.5rem;
+  z-index: 900;
+}
+
+#scroll-top.visible {
+  display: block;
+}
+
+/* =========================
+   12. 태블릿 반응형
+========================= */
+
+@media (max-width: 1024px) {
+  .about-content {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* =========================
+   13. 모바일 반응형
+========================= */
+
+@media (max-width: 767px) {
+
+  section {
+    padding: 70px 6%;
+  }
+
+  .navbar {
+    padding: 15px 6%;
+  }
+
+  .hamburger {
+    display: block;
+  }
+
+  .nav-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    padding: 25px;
+    background: var(--surface);
+    flex-direction: column;
+    gap: 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  .nav-menu.active {
+    display: flex;
+  }
+
+  .hero {
+    min-height: 620px;
+    padding-top: 120px;
+  }
+
+  .hero h1 {
+    font-size: 2.2rem;
+    word-break: keep-all;
+  }
+
+  .about-content {
+    grid-template-columns: 1fr;
+  }
+
+  .nutrition-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .calculator-box,
+  .quiz-box,
+  .contact-form {
+    padding: 25px 20px;
+  }
+
+  .quiz-options {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================
+   14. 애니메이션
+========================= */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  .info-card,
+  .nutrition-card,
+  .btn {
+    transition: transform 0.3s ease, background 0.3s ease;
+  }
+
+}
+
+
+
+/* =========================
+   영양소 분석 결과 디자인
+========================= */
+
+.calorie-summary {
+  background: var(--secondary);
+  color: var(--text);
+  padding: 20px;
+  border-radius: 15px;
+  margin: 20px 0;
+  text-align: center;
+}
+
+.calorie-summary h2 {
+  color: var(--primary-dark);
+  margin-bottom: 10px;
+}
+
+.calorie-summary p {
+  color: var(--text-light);
+}
+
+.calorie-details {
+  padding: 15px;
+  margin-bottom: 25px;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.nutrition-feedback {
+  padding: 18px;
+  margin: 15px 0;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.nutrition-feedback h4 {
+  margin-bottom: 10px;
+  color: var(--primary-dark);
+}
+
+.nutrition-feedback p {
+  line-height: 1.7;
+  margin: 6px 0;
+  color: var(--text);
+}
+
+@media (max-width: 768px) {
+  .nutrition-feedback {
+    padding: 14px;
+  }
+
+  .calorie-summary {
+    padding: 16px;
+  }
+}
+
+
+/* 영양소 분석기 안내 문구 */
+
+.calculator-notice {
+  margin-top: 12px;
+  padding: 12px 16px;
+  border-left: 3px solid var(--primary);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text-light);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+
+/* 종합 영양 리포트 */
+
+.overall-feedback {
+  margin-top: 25px;
+  padding: 22px;
+  border: 2px solid var(--primary);
+  background: var(--secondary);
+  border-radius: 16px;
+}
+
+.overall-feedback h3 {
+  color: var(--primary-dark);
+  margin-bottom: 12px;
+}
+
+.overall-feedback p {
+  color: var(--text);
+  line-height: 1.8;
+}
